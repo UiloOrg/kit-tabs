@@ -1,0 +1,11 @@
+{
+  "meta.title": "Tabs",
+  "meta.description": "Switch between peer panels with controlled and uncontrolled modes, disabled items and a panel slot.",
+  "props.tabs": "Tab items.",
+  "props.modelValue": "Key of the active tab.",
+  "props.size": "Control size.",
+  "events.update:modelValue": "Emitted when the active tab changes.",
+  "events.change": "Emitted when the active tab changes.",
+  "slots.default": "Panel content with the active tab in scope.",
+  "examples.BasicDemo": "Basic usage"
+}
