@@ -59,23 +59,23 @@ const active = ref('overview');
 
 ### Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `tabs` | `TabItem[]` | `—` | Tab items. |
-| `modelValue?` | `string` | `—` | Key of the active tab. |
-| `size?` | `'sm' | 'md'` | `'md'` | Control size. |
+| Prop          | Type        | Default | Description            |
+| ------------- | ----------- | ------- | ---------------------- |
+| `tabs`        | `TabItem[]` | `—`     | Tab items.             |
+| `modelValue?` | `string`    | `—`     | Key of the active tab. |
+| `size?`       | `'sm'       | 'md'`   | `'md'`                 | Control size. |
 
 ### Events
 
-| Event | Payload | Description |
-| --- | --- | --- |
+| Event               | Payload         | Description                          |
+| ------------------- | --------------- | ------------------------------------ |
 | `update:modelValue` | `[key: string]` | Emitted when the active tab changes. |
-| `change` | `[key: string]` | Emitted when the active tab changes. |
+| `change`            | `[key: string]` | Emitted when the active tab changes. |
 
 ### Slots
 
-| Slot | Description |
-| --- | --- |
+| Slot      | Description                                 |
+| --------- | ------------------------------------------- |
 | `default` | Panel content with the active tab in scope. |
 
 ## Examples
