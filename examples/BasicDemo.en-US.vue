@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-import { UTabs, type TabsItem } from '../src';
+import { UTabs, type TabsItem } from '@uilo/kit-tabs';
 
 const tabs: TabsItem[] = [
   { key: 'overview', label: 'Overview' },
