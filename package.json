@@ -39,10 +39,10 @@
   },
   "dependencies": {
     "@uilo/kit-use-controllable-state": "^0.1.0",
-    "@uilo/kit-config": "^0.1.0"
+    "@uilo/kit-config": "^0.1.1"
   },
   "devDependencies": {
-    "@playwright/test": "^1.49.1",
+    "@playwright/test": "1.65.1",
     "@uilo/cli-config": "^0.1.1",
     "@uilo/cli-docs": "^0.1.0",
     "@uilo/cli-rules": "^0.1.0",

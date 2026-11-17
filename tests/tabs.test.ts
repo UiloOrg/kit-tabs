@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import UTabs from '../src/UTabs.vue';
 
@@ -8,6 +8,15 @@ const tabs = [
   { key: 'versions', label: '版本' },
   { key: 'archived', label: '已归档', disabled: true },
 ];
+
+const manyTabs = Array.from({ length: 12 }, (_, index) => ({
+  key: `tab-${index + 1}`,
+  label: `很长的分类名称 ${index + 1}`,
+}));
+
+afterEach(() => {
+  document.body.innerHTML = '';
+});
 
 describe('UTabs', () => {
   it('默认激活首个可用项并渲染面板', () => {
@@ -33,5 +42,71 @@ describe('UTabs', () => {
     expect(disabled.attributes('disabled')).toBeDefined();
     await disabled.trigger('click');
     expect(wrapper.emitted('update:modelValue')).toBeUndefined();
+  });
+
+  it('形态、均分与吸顶样式生效', () => {
+    const wrapper = mount(UTabs, {
+      props: { tabs, type: 'card', fillScreen: true, sticky: true, stickyOffset: 12 },
+    });
+    const root = wrapper.find('.u-tabs');
+    expect(root.classes()).toContain('u-tabs--card');
+    expect(root.classes()).toContain('u-tabs--fill');
+    expect(root.classes()).toContain('u-tabs--sticky');
+    expect(root.attributes('style')).toContain('--u-tabs-sticky-offset: 12px');
+  });
+
+  it('方向键与 Home/End 切换并跳过禁用项', async () => {
+    const wrapper = mount(UTabs, { props: { tabs }, attachTo: document.body });
+    const first = wrapper.findAll('[role="tab"]')[0]!;
+    await first.trigger('keydown', { key: 'ArrowRight' });
+    expect(wrapper.emitted('change')?.[0]).toEqual(['versions']);
+    await wrapper.findAll('[role="tab"]')[1]!.trigger('keydown', { key: 'ArrowLeft' });
+    expect(wrapper.emitted('change')?.[1]).toEqual(['overview']);
+    await wrapper.findAll('[role="tab"]')[0]!.trigger('keydown', { key: 'End' });
+    expect(wrapper.emitted('change')?.[2]).toEqual(['versions']);
+  });
+
+  it('溢出时展示全部切换并发出状态事件', async () => {
+    const wrapper = mount(UTabs, {
+      props: { tabs: manyTabs, showAll: true },
+      attachTo: document.body,
+    });
+    (wrapper.element as HTMLElement).style.width = '200px';
+    await vi.waitFor(() => {
+      expect(wrapper.find('.u-tabs__show-all').exists()).toBe(true);
+    });
+    await wrapper.find('.u-tabs__show-all').trigger('click');
+    expect(wrapper.emitted('show-all-change')?.[0]).toEqual([true]);
+    expect(wrapper.find('.u-tabs').classes()).toContain('u-tabs--expanded');
+  });
+
+  it('动画时长写入 CSS 变量', () => {
+    const wrapper = mount(UTabs, { props: { tabs, animated: true, duration: 320 } });
+    expect(wrapper.find('.u-tabs').attributes('style')).toContain('--u-tabs-duration: 320ms');
+  });
+
+  it('scrollspy 按面板位置更新激活项', async () => {
+    const wrapper = mount(UTabs, { props: { tabs, scrollspy: true }, attachTo: document.body });
+    const panel = document.createElement('div');
+    panel.setAttribute('data-uilo-tab-panel', 'versions');
+    panel.getBoundingClientRect = () => ({ top: -10 }) as DOMRect;
+    document.body.appendChild(panel);
+    window.dispatchEvent(new Event('scroll'));
+    await vi.waitFor(() => {
+      expect(wrapper.emitted('scroll')?.[0]).toEqual(['versions']);
+    });
+    expect(wrapper.find('[role="tab"][aria-selected="true"]').text()).toBe('版本');
+  });
+
+  it('图标、下划线与全部插槽可自定义', () => {
+    const wrapper = mount(UTabs, {
+      props: { tabs, type: 'icon', showAll: false },
+      slots: {
+        icon: ({ tab }: { tab: { label: string } }) => `icon:${tab.label}`,
+        line: () => 'line',
+      },
+    });
+    expect(wrapper.find('.u-tabs__icon').text()).toBe('icon:概览');
+    expect(wrapper.find('.u-tabs__line').text()).toBe('line');
   });
 });
