@@ -281,7 +281,7 @@ watch(
   position: sticky;
   top: var(--u-tabs-sticky-offset, 0);
   z-index: 2;
-  background: var(--uilo-color-surface-sunken, var(--uilo-color-surface-primary));
+  background: var(--uilo-color-bg-subtle, var(--uilo-color-bg-surface));
 }
 
 .u-tabs__tab {
@@ -329,7 +329,7 @@ watch(
 }
 
 .u-tabs--card .u-tabs__tab.is-active {
-  background: var(--uilo-color-surface-primary);
+  background: var(--uilo-color-bg-surface);
   border-color: var(--uilo-color-action-primary);
 }
 

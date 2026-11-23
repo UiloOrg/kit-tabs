@@ -2,7 +2,7 @@
 
 > 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
-在同级内容之间切换，支持受控、非受控、禁用项与面板插槽。
+在同级内容之间切换，支持受控/非受控、禁用项、line/card/icon 形态、吸顶、全部展开、滚动联动与键盘导航。
 
 - 分类：布局
 - 起始版本：0.1.0
@@ -29,18 +29,18 @@ import { UTabs, type TabsItem } from '@uilo/kit-tabs';
 
 const tabs: TabsItem[] = [
   { key: 'overview', label: '概览' },
-  { key: 'versions', label: '版本' },
-  { key: 'settings', label: '设置' },
-  { key: 'archived', label: '已归档', disabled: true },
+  { key: 'usage', label: '用法' },
+  { key: 'api', label: 'API' },
+  { key: 'changelog', label: '更新日志' },
 ];
 
 const active = ref('overview');
 </script>
 
 <template>
-  <UTabs v-model="active" :tabs="tabs">
+  <UTabs v-model="active" :tabs="tabs" type="card" fill-screen animated>
     <template #default="{ tab }">
-      <p class="demo-panel">{{ tab.label }}面板：当前激活项为 {{ tab.key }}。</p>
+      <p class="demo-panel">{{ tab.label }}面板：支持键盘左右方向键切换。</p>
     </template>
   </UTabs>
 </template>
@@ -59,25 +59,42 @@ const active = ref('overview');
 
 ### 属性
 
-| 属性          | 类型        | 默认值 | 说明               |
-| ------------- | ----------- | ------ | ------------------ |
-| `tabs`        | `TabItem[]` | `—`    | 标签项。           |
-| `modelValue?` | `string`    | `—`    | 当前激活项的 key。 |
-| `size?`       | `'sm'       | 'md'`  | `'md'`             | 尺寸。 |
+| 属性            | 类型        | 默认值   | 说明                                               |
+| --------------- | ----------- | -------- | -------------------------------------------------- |
+| `tabs`          | `TabItem[]` | `—`      | 标签项。                                           |
+| `modelValue?`   | `string`    | `—`      | 当前激活项的 key。                                 |
+| `size?`         | `'sm'       | 'md'`    | `'md'`                                             | 尺寸。                                 |
+| `type?`         | `TabsType`  | `'line'` | 视觉形态：下划线、卡片或图标。                     |
+| `sticky?`       | `boolean`   | `false`  | 是否吸顶。                                         |
+| `stickyOffset?` | `number     | string`  | `0`                                                | 吸顶时距顶部的距离（数字按 px 处理）。 |
+| `showAll?`      | `boolean`   | `false`  | 标签超出一行时显示“全部/收起”切换。                |
+| `animated?`     | `boolean`   | `false`  | 面板切换是否带过渡；减少动画偏好下自动关闭。       |
+| `fillScreen?`   | `boolean`   | `false`  | 标签是否等分容器宽度。                             |
+| `tabAutoWidth?` | `boolean`   | `false`  | 标签宽度是否随内容自适应（允许换行，不横向滚动）。 |
+| `scrollspy?`    | `boolean`   | `false`  | 页面滚动时按面板位置联动激活项。                   |
+| `duration?`     | `number`    | `250`    | 面板过渡时长（毫秒）。                             |
 
 ### 事件
 
-| 事件                | 参数            | 说明         |
-| ------------------- | --------------- | ------------ |
-| `update:modelValue` | `[key: string]` | 激活项变化。 |
-| `change`            | `[key: string]` | 激活项变化。 |
+| 事件                | 参数                  | 说明                     |
+| ------------------- | --------------------- | ------------------------ |
+| `update:modelValue` | `[key: string]`       | 激活项变化。             |
+| `change`            | `[key: string]`       | 激活项变化。             |
+| `scroll`            | `[key: string]`       | 滚动联动导致激活项变化。 |
+| `show-all-change`   | `[expanded: boolean]` | “全部/收起”状态变化。    |
 
 ### 插槽
 
-| 插槽      | 说明                             |
-| --------- | -------------------------------- |
-| `default` | 面板内容，scope 提供当前标签项。 |
+| 插槽       | 说明                             |
+| ---------- | -------------------------------- |
+| `default`  | 面板内容，scope 提供当前标签项。 |
+| `line`     | 自定义下划线。                   |
+| `icon`     | 图标形态下的图标。               |
+| `show-all` | “全部/收起”按钮内容。            |
 
 ## 示例
 
+- `AdvancedDemo.vue`：AdvancedDemo
 - `BasicDemo.vue`：基础用法
+- `FeaturesDemo.vue`：FeaturesDemo
+- `OverflowDemo.vue`：OverflowDemo
