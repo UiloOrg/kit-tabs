@@ -14,7 +14,7 @@ const active = ref('overview');
 </script>
 
 <template>
-  <UTabs v-model="active" :tabs="tabs" type="card" fill-screen animated>
+  <UTabs v-model="active" :tabs="tabs" type="card" animated>
     <template #default="{ tab }">
       <p class="demo-panel">{{ tab.label }} panel: arrow keys switch tabs.</p>
     </template>
@@ -24,8 +24,6 @@ const active = ref('overview');
 <style scoped>
 .demo-panel {
   margin: 0;
-  padding: var(--uilo-space-4);
-  background: var(--uilo-color-bg-subtle);
-  border-radius: var(--uilo-radius-md);
+  padding: var(--uilo-space-4) 0;
 }
 </style>

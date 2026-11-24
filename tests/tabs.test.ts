@@ -80,6 +80,31 @@ describe('UTabs', () => {
     expect(wrapper.find('.u-tabs').classes()).toContain('u-tabs--expanded');
   });
 
+  it('展开后收起按钮保持可见并可收回', async () => {
+    const wrapper = mount(UTabs, {
+      props: { tabs: manyTabs, showAll: true },
+      attachTo: document.body,
+    });
+    (wrapper.element as HTMLElement).style.width = '200px';
+    await vi.waitFor(() => {
+      expect(wrapper.find('.u-tabs__show-all').exists()).toBe(true);
+    });
+    await wrapper.find('.u-tabs__show-all').trigger('click');
+    await vi.waitFor(() => {
+      expect(wrapper.find('.u-tabs').classes()).toContain('u-tabs--expanded');
+    });
+    // 展开状态下列表换行不再溢出,收起按钮必须保持可见
+    expect(wrapper.find('.u-tabs__show-all').exists()).toBe(true);
+    await wrapper.find('.u-tabs__show-all').trigger('click');
+    expect(wrapper.find('.u-tabs').classes()).not.toContain('u-tabs--expanded');
+    // 收回后仍在溢出,按钮恢复"全部"并可再次展开
+    await vi.waitFor(() => {
+      expect(wrapper.find('.u-tabs__show-all').exists()).toBe(true);
+    });
+    expect(wrapper.find('.u-tabs__show-all').text()).not.toBe('');
+    expect(wrapper.emitted('show-all-change')?.[1]).toEqual([false]);
+  });
+
   it('动画时长写入 CSS 变量', () => {
     const wrapper = mount(UTabs, { props: { tabs, animated: true, duration: 320 } });
     expect(wrapper.find('.u-tabs').attributes('style')).toContain('--u-tabs-duration: 320ms');

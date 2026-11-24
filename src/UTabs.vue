@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useComponentSize, useUiloConfig } from '@uilo/kit-config';
+import { USticky } from '@uilo/kit-sticky';
 import { useControllableState } from '@uilo/kit-use-controllable-state';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 
@@ -39,6 +40,14 @@ const { state: activeKey, setState } = useControllableState<string>({
 
 const activeTab = computed(() => props.tabs.find((tab) => tab.key === activeKey.value));
 const labels = computed(() => config.value.locale.tabs);
+// 方向感知:向右切换新面板自右滑入,向左切换自左滑入
+const direction = ref<'forward' | 'back'>('forward');
+watch(activeKey, (key, previous) => {
+  const to = props.tabs.findIndex((tab) => tab.key === key);
+  const from = props.tabs.findIndex((tab) => tab.key === previous);
+  if (to >= 0 && from >= 0) direction.value = to > from ? 'forward' : 'back';
+});
+const transitionName = computed(() => `u-tabs-${direction.value}`);
 const stickyOffsetPx = computed(() =>
   typeof props.stickyOffset === 'number' ? `${props.stickyOffset}px` : props.stickyOffset,
 );
@@ -173,65 +182,70 @@ watch(
       '--u-tabs-duration': `${transitionDuration}ms`,
     }"
   >
-    <div class="u-tabs__header">
-      <div ref="listRef" class="u-tabs__list" role="tablist">
+    <USticky :offset-top="stickyOffset" :disabled="!sticky">
+      <div class="u-tabs__header">
+        <div ref="listRef" class="u-tabs__list" role="tablist">
+          <button
+            v-for="(tab, index) in tabs"
+            :id="tabId(tab.key)"
+            :key="tab.key"
+            :ref="(element) => setTabRef(element as Element | null, index)"
+            type="button"
+            role="tab"
+            class="u-tabs__tab"
+            :class="{ 'is-active': tab.key === activeKey }"
+            :aria-selected="tab.key === activeKey"
+            :aria-controls="panelId(tab.key)"
+            :aria-disabled="tab.disabled || undefined"
+            :tabindex="tab.key === activeKey ? 0 : -1"
+            :disabled="tab.disabled"
+            @click="select(tab)"
+            @keydown="onKeydown($event, index)"
+          >
+            <span v-if="type === 'icon'" class="u-tabs__icon">
+              <slot name="icon" :tab="tab">{{ tab.label }}</slot>
+            </span>
+            <span v-else class="u-tabs__label">{{ tab.label }}</span>
+            <span v-if="tab.key === activeKey" class="u-tabs__line">
+              <slot name="line" :tab="tab" />
+            </span>
+          </button>
+        </div>
         <button
-          v-for="(tab, index) in tabs"
-          :id="tabId(tab.key)"
-          :key="tab.key"
-          :ref="(element) => setTabRef(element as Element | null, index)"
+          v-if="showAll && !tabAutoWidth && (expanded || overflowing)"
           type="button"
-          role="tab"
-          class="u-tabs__tab"
-          :class="{ 'is-active': tab.key === activeKey }"
-          :aria-selected="tab.key === activeKey"
-          :aria-controls="panelId(tab.key)"
-          :aria-disabled="tab.disabled || undefined"
-          :tabindex="tab.key === activeKey ? 0 : -1"
-          :disabled="tab.disabled"
-          @click="select(tab)"
-          @keydown="onKeydown($event, index)"
+          class="u-tabs__show-all"
+          :aria-expanded="expanded"
+          @click="toggleShowAll"
         >
-          <span v-if="type === 'icon'" class="u-tabs__icon">
-            <slot name="icon" :tab="tab">{{ tab.label }}</slot>
-          </span>
-          <span v-else class="u-tabs__label">{{ tab.label }}</span>
-          <span v-if="tab.key === activeKey" class="u-tabs__line">
-            <slot name="line" :tab="tab" />
-          </span>
+          <slot name="show-all" :expanded="expanded">{{
+            expanded ? labels.showLess : labels.showAll
+          }}</slot>
         </button>
       </div>
-      <button
-        v-if="showAll && overflowing && !tabAutoWidth"
-        type="button"
-        class="u-tabs__show-all"
-        :aria-expanded="expanded"
-        @click="toggleShowAll"
-      >
-        <slot name="show-all" :expanded="expanded">{{
-          expanded ? labels.showLess : labels.showAll
-        }}</slot>
-      </button>
+    </USticky>
+    <div class="u-tabs__region">
+      <Transition :name="transitionName" :duration="transitionDuration">
+        <div
+          v-if="activeTab"
+          :id="panelId(activeTab.key)"
+          :key="activeTab.key"
+          class="u-tabs__panel"
+          role="tabpanel"
+          :data-uilo-tab-panel="activeTab.key"
+          :aria-labelledby="tabId(activeTab.key)"
+          :tabindex="0"
+        >
+          <slot :tab="activeTab" />
+        </div>
+      </Transition>
     </div>
-    <Transition name="u-tabs-panel" :duration="transitionDuration">
-      <div
-        v-if="activeTab"
-        :id="panelId(activeTab.key)"
-        :key="activeTab.key"
-        class="u-tabs__panel"
-        role="tabpanel"
-        :data-uilo-tab-panel="activeTab.key"
-        :aria-labelledby="tabId(activeTab.key)"
-        :tabindex="0"
-      >
-        <slot :tab="activeTab" />
-      </div>
-    </Transition>
   </div>
 </template>
 
 <style scoped>
 .u-tabs {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -278,10 +292,17 @@ watch(
 }
 
 .u-tabs--sticky .u-tabs__header {
-  position: sticky;
-  top: var(--u-tabs-sticky-offset, 0);
   z-index: 2;
   background: var(--uilo-color-bg-subtle, var(--uilo-color-bg-surface));
+}
+
+/* 展开态收起按钮与第一行标签对齐,不再垂直居中悬空 */
+.u-tabs--expanded .u-tabs__header {
+  align-items: flex-start;
+}
+
+.u-tabs--expanded .u-tabs__show-all {
+  padding-block: var(--uilo-space-2);
 }
 
 .u-tabs__tab {
@@ -318,23 +339,96 @@ watch(
   content: '';
 }
 
-.u-tabs--card .u-tabs__list {
-  gap: var(--uilo-space-2);
+/* 卡片模式:nav 带上左右外框,分隔线为左缘,激活卡白底边压住 header 底线与内容区连通 */
+.u-tabs--card .u-tabs__list,
+.u-tabs--card-border .u-tabs__list {
+  gap: 0;
+  border: 1px solid var(--uilo-color-border-default);
   border-bottom: 0;
+  border-radius: var(--uilo-radius-md) var(--uilo-radius-md) 0 0;
+}
+
+.u-tabs--card .u-tabs__list {
+  overflow: visible;
+}
+
+/* 横贯 header 的底线,激活卡白底压线与内容区连通 */
+.u-tabs--card .u-tabs__header {
+  border-bottom: 1px solid var(--uilo-color-border-default);
 }
 
 .u-tabs--card .u-tabs__tab {
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-md);
+  margin-top: -1px;
+  border-bottom: 1px solid transparent;
+  border-left: 1px solid var(--uilo-color-border-default);
+}
+
+.u-tabs--card .u-tabs__tab:first-child {
+  border-left: 0;
+}
+
+/* 卡片模式以下划线为主的激活指示不适用,隐藏指示线 */
+.u-tabs--card .u-tabs__line,
+.u-tabs--card-border .u-tabs__line {
+  display: none;
 }
 
 .u-tabs--card .u-tabs__tab.is-active {
-  background: var(--uilo-color-bg-surface);
-  border-color: var(--uilo-color-action-primary);
+  position: relative;
+  z-index: 1;
+  margin-bottom: -1px;
+  border-bottom-color: var(--uilo-color-bg-surface);
+  color: var(--uilo-color-brand-700);
 }
 
-.u-tabs--card .u-tabs__line {
-  display: none;
+/* 边框卡片:整个组件自带背景与完整外框,header 浅底,激活卡白底且左右描边 */
+.u-tabs--card-border {
+  gap: 0;
+  background: var(--uilo-color-bg-surface);
+  border: 1px solid var(--uilo-color-border-default);
+}
+
+.u-tabs--card-border .u-tabs__header {
+  background: var(--uilo-color-bg-subtle);
+  border-bottom: 1px solid var(--uilo-color-border-default);
+}
+
+.u-tabs--card-border .u-tabs__list {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+}
+
+.u-tabs--card-border .u-tabs__tab {
+  margin-top: -1px;
+  border: 1px solid transparent;
+  color: var(--uilo-color-text-secondary);
+}
+
+.u-tabs--card-border .u-tabs__tab:first-child {
+  margin-left: -1px;
+}
+
+.u-tabs--card-border .u-tabs__tab + .u-tabs__tab {
+  margin-left: -1px;
+}
+
+.u-tabs--card-border .u-tabs__tab:hover:where(:not(:disabled)) {
+  color: var(--uilo-color-brand-700);
+}
+
+.u-tabs--card-border .u-tabs__tab.is-active {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -1px;
+  color: var(--uilo-color-brand-700);
+  background: var(--uilo-color-bg-surface);
+  border-left-color: var(--uilo-color-border-default);
+  border-right-color: var(--uilo-color-border-default);
+}
+
+.u-tabs--card-border .u-tabs__region {
+  padding: var(--uilo-space-4);
 }
 
 .u-tabs--icon .u-tabs__list {
@@ -379,7 +473,14 @@ watch(
   cursor: pointer;
 }
 
+.u-tabs__region {
+  position: relative;
+  min-width: 0;
+}
+
 .u-tabs__panel {
+  position: relative;
+  z-index: 1;
   min-width: 0;
 }
 
@@ -388,22 +489,41 @@ watch(
   outline-offset: 2px;
 }
 
-.u-tabs-panel-enter-active,
-.u-tabs-panel-leave-active {
-  transition:
-    opacity var(--u-tabs-duration, 250ms) ease,
-    transform var(--u-tabs-duration, 250ms) ease;
+/* 离场面板浮出文档流且置于新面板之下,避免新旧并存撑高容器 */
+.u-tabs-forward-leave-active,
+.u-tabs-back-leave-active {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 0;
 }
 
-.u-tabs-panel-enter-from,
-.u-tabs-panel-leave-to {
+.u-tabs-forward-enter-active,
+.u-tabs-forward-leave-active,
+.u-tabs-back-enter-active,
+.u-tabs-back-leave-active {
+  transition:
+    opacity var(--u-tabs-duration, 250ms) var(--uilo-ease-out, ease),
+    transform var(--u-tabs-duration, 250ms) var(--uilo-ease-out, ease);
+}
+
+/* 向右切换:新面板自右滑入,旧面板向左滑出 */
+.u-tabs-forward-enter-from,
+.u-tabs-back-leave-to {
   opacity: 0;
-  transform: translateY(4px);
+  transform: translateX(16px);
+}
+
+.u-tabs-forward-leave-to,
+.u-tabs-back-enter-from {
+  opacity: 0;
+  transform: translateX(-16px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .u-tabs-panel-enter-active,
-  .u-tabs-panel-leave-active {
+  .u-tabs-forward-enter-active,
+  .u-tabs-forward-leave-active,
+  .u-tabs-back-enter-active,
+  .u-tabs-back-leave-active {
     transition: none;
   }
 }

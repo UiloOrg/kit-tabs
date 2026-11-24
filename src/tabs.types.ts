@@ -15,7 +15,7 @@ export interface TabItem {
 
 /** 标签页形态。
  * @en Tabs visual type. */
-export type TabsType = 'line' | 'card' | 'icon';
+export type TabsType = 'line' | 'card' | 'card-border' | 'icon';
 
 /** 标签页属性。
  * @en Tabs props. */
@@ -33,9 +33,9 @@ export interface Props {
    */
   size?: 'sm' | 'md';
   /**
-   * 视觉形态：下划线、卡片或图标。
+   * 视觉形态：下划线、卡片、边框卡片或图标。
    * @default 'line'
-   * @en Visual type: underline, card or icon.
+   * @en Visual type: underline, card, bordered card or icon.
    */
   type?: TabsType;
   /**

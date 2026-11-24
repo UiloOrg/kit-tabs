@@ -23,6 +23,7 @@
   "slots.show-all": "Show-all toggle content.",
   "examples.BasicDemo": "Basic usage",
   "examples.AdvancedDemo": "Card, filled and animated",
+  "examples.BorderCardDemo": "Bordered card",
   "examples.OverflowDemo": "Overflow with show-all",
   "examples.FeaturesDemo": "Sticky and auto width"
 }
