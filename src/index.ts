@@ -4,4 +4,4 @@ export type {
   Props as TabsProps,
   Slots as TabsSlots,
   TabItem as TabsItem,
-} from './tabs.types';
+} from './UTabs.vue';
