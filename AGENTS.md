@@ -8,7 +8,7 @@
 
 - 包名：`@uilo/kit-tabs`
 - 组件：`UTabs`，目录：`packages/kit/packages/components/tabs`
-- 文档：`README.md` / `README.en.md` 与 `docs/` 独立文档站由 `docs:gen` 生成，禁止手改。
+- 文档：`README.md`（英文）/ `README.zh-CN.md`（中文） 与 `docs/` 独立文档站由 `docs:gen` 生成，禁止手改。
 - 依赖：`@uilo/kit-use-controllable-state`
 
 ## 命令

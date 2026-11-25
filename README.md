@@ -1,22 +1,22 @@
-# UTabs 标签页
+# UTabs Tabs
 
-简体中文 | [English](https://github.com/UiloOrg/kit-tabs/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-tabs/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-在同级内容之间切换，支持受控/非受控、禁用项、line/card/card-border/icon 形态、吸顶、全部展开、滚动联动与键盘导航。
+Switch between peer panels with controlled and uncontrolled modes, disabled items, sticky/card/icon types, show-all, scrollspy and keyboard navigation.
 
-- 分类：布局
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-tabs](https://github.com/UiloOrg/kit-tabs)
+- Category：Layout
+- Since：0.1.0
+- Repository：[UiloOrg/kit-tabs](https://github.com/UiloOrg/kit-tabs)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-tabs
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -25,10 +25,10 @@ import { ref } from 'vue';
 import { UTabs, type TabsItem } from '@uilo/kit-tabs';
 
 const tabs: TabsItem[] = [
-  { key: 'overview', label: '概览' },
-  { key: 'versions', label: '版本' },
-  { key: 'settings', label: '设置' },
-  { key: 'archived', label: '已归档', disabled: true },
+  { key: 'overview', label: 'Overview' },
+  { key: 'versions', label: 'Versions' },
+  { key: 'settings', label: 'Settings' },
+  { key: 'archived', label: 'Archived', disabled: true },
 ];
 
 const active = ref('overview');
@@ -37,7 +37,7 @@ const active = ref('overview');
 <template>
   <UTabs v-model="active" :tabs="tabs">
     <template #default="{ tab }">
-      <p class="demo-panel">{{ tab.label }}面板：当前激活项为 {{ tab.key }}。</p>
+      <p class="demo-panel">{{ tab.label }} panel. Active tab: {{ tab.key }}.</p>
     </template>
   </UTabs>
 </template>
@@ -52,66 +52,66 @@ const active = ref('overview');
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
-- `AdvancedDemo.vue`：进阶用法
-- `BorderCardDemo.vue`：边框卡片
-- `FeaturesDemo.vue`：吸顶与自动宽度
-- `OverflowDemo.vue`：溢出处理
+- `BasicDemo.en-US.vue`: Basic usage
+- `AdvancedDemo.en-US.vue`: Card, filled and animated
+- `BorderCardDemo.en-US.vue`: Bordered card
+- `FeaturesDemo.en-US.vue`: Sticky and auto width
+- `OverflowDemo.en-US.vue`: Overflow with show-all
 
 ## API
 
-### 属性
+### Props
 
-| 属性            | 类型               | 默认值   | 说明                                               |
-| --------------- | ------------------ | -------- | -------------------------------------------------- |
-| `tabs`          | `TabItem[]`        | `—`      | 标签项。                                           |
-| `modelValue?`   | `string`           | `—`      | 当前激活项的 key。                                 |
-| `size?`         | `'sm' \| 'md'`     | `'md'`   | 尺寸。                                             |
-| `type?`         | `TabsType`         | `'line'` | 视觉形态：下划线、卡片、边框卡片或图标。           |
-| `sticky?`       | `boolean`          | `false`  | 是否吸顶。                                         |
-| `stickyOffset?` | `number \| string` | `0`      | 吸顶时距顶部的距离（数字按 px 处理）。             |
-| `showAll?`      | `boolean`          | `false`  | 标签超出一行时显示“全部/收起”切换。                |
-| `animated?`     | `boolean`          | `false`  | 面板切换是否带过渡；减少动画偏好下自动关闭。       |
-| `fillScreen?`   | `boolean`          | `false`  | 标签是否等分容器宽度。                             |
-| `tabAutoWidth?` | `boolean`          | `false`  | 标签宽度是否随内容自适应（允许换行，不横向滚动）。 |
-| `scrollspy?`    | `boolean`          | `false`  | 页面滚动时按面板位置联动激活项。                   |
-| `duration?`     | `number`           | `250`    | 面板过渡时长（毫秒）。                             |
+| Prop            | Type               | Default  | Description                                                           |
+| --------------- | ------------------ | -------- | --------------------------------------------------------------------- |
+| `tabs`          | `TabItem[]`        | `—`      | Tab items.                                                            |
+| `modelValue?`   | `string`           | `—`      | Key of the active tab.                                                |
+| `size?`         | `'sm' \| 'md'`     | `'md'`   | Control size.                                                         |
+| `type?`         | `TabsType`         | `'line'` | Visual type: underline, card or icon.                                 |
+| `sticky?`       | `boolean`          | `false`  | Whether the tab list sticks to the top.                               |
+| `stickyOffset?` | `number \| string` | `0`      | Offset from the top when sticky (numbers are px).                     |
+| `showAll?`      | `boolean`          | `false`  | Show a show-all toggle when tabs overflow one line.                   |
+| `animated?`     | `boolean`          | `false`  | Whether panel changes animate; disabled by reduced-motion preference. |
+| `fillScreen?`   | `boolean`          | `false`  | Whether tabs share the container width equally.                       |
+| `tabAutoWidth?` | `boolean`          | `false`  | Whether tabs size to content and wrap instead of scrolling.           |
+| `scrollspy?`    | `boolean`          | `false`  | Sync the active tab with panel positions while the page scrolls.      |
+| `duration?`     | `number`           | `250`    | Panel transition duration in milliseconds.                            |
 
-### 事件
+### Events
 
-| 事件                | 参数                  | 说明                     |
-| ------------------- | --------------------- | ------------------------ |
-| `update:modelValue` | `[key: string]`       | 激活项变化。             |
-| `change`            | `[key: string]`       | 激活项变化。             |
-| `scroll`            | `[key: string]`       | 滚动联动导致激活项变化。 |
-| `show-all-change`   | `[expanded: boolean]` | “全部/收起”状态变化。    |
+| Event               | Payload               | Description                                    |
+| ------------------- | --------------------- | ---------------------------------------------- |
+| `update:modelValue` | `[key: string]`       | Emitted when the active tab changes.           |
+| `change`            | `[key: string]`       | Emitted when the active tab changes.           |
+| `scroll`            | `[key: string]`       | Emitted when scrollspy changes the active tab. |
+| `show-all-change`   | `[expanded: boolean]` | Emitted when the show-all state changes.       |
 
-### 插槽
+### Slots
 
-| 插槽       | 参数                | 说明                             |
-| ---------- | ------------------- | -------------------------------- |
-| `default`  | `tab: TabItem`      | 面板内容，scope 提供当前标签项。 |
-| `line`     | `tab: TabItem`      | 自定义下划线。                   |
-| `icon`     | `tab: TabItem`      | 图标形态下的图标。               |
-| `show-all` | `expanded: boolean` | “全部/收起”按钮内容。            |
+| Slot       | Payload             | Description                                 |
+| ---------- | ------------------- | ------------------------------------------- |
+| `default`  | `tab: TabItem`      | Panel content with the active tab in scope. |
+| `line`     | `tab: TabItem`      | Custom underline.                           |
+| `icon`     | `tab: TabItem`      | Icon in the icon type.                      |
+| `show-all` | `expanded: boolean` | Show-all toggle content.                    |
 
-### 类型定义
+### Type definitions
 
 #### `TabItem`
 
-标签项。
+Tab item.
 
-| 字段        | 类型      | 默认值  | 说明       |
-| ----------- | --------- | ------- | ---------- |
-| `key`       | `string`  | `—`     | 唯一标识。 |
-| `label`     | `string`  | `—`     | 标签文本。 |
-| `disabled?` | `boolean` | `false` | 是否禁用。 |
+| Field       | Type      | Default | Description                  |
+| ----------- | --------- | ------- | ---------------------------- |
+| `key`       | `string`  | `—`     | Unique key.                  |
+| `label`     | `string`  | `—`     | Tab label.                   |
+| `disabled?` | `boolean` | `false` | Whether the tab is disabled. |
 
 #### `TabsType`
 
-标签页形态。
+Tabs visual type.
 
 ```ts
 'line' | 'card' | 'card-border' | 'icon';
