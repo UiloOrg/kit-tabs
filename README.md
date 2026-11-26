@@ -64,20 +64,21 @@ const active = ref('overview');
 
 ### Props
 
-| Prop            | Type               | Default  | Description                                                           |
-| --------------- | ------------------ | -------- | --------------------------------------------------------------------- |
-| `tabs`          | `TabItem[]`        | `—`      | Tab items.                                                            |
-| `modelValue?`   | `string`           | `—`      | Key of the active tab.                                                |
-| `size?`         | `'sm' \| 'md'`     | `'md'`   | Control size.                                                         |
-| `type?`         | `TabsType`         | `'line'` | Visual type: underline, card or icon.                                 |
-| `sticky?`       | `boolean`          | `false`  | Whether the tab list sticks to the top.                               |
-| `stickyOffset?` | `number \| string` | `0`      | Offset from the top when sticky (numbers are px).                     |
-| `showAll?`      | `boolean`          | `false`  | Show a show-all toggle when tabs overflow one line.                   |
-| `animated?`     | `boolean`          | `false`  | Whether panel changes animate; disabled by reduced-motion preference. |
-| `fillScreen?`   | `boolean`          | `false`  | Whether tabs share the container width equally.                       |
-| `tabAutoWidth?` | `boolean`          | `false`  | Whether tabs size to content and wrap instead of scrolling.           |
-| `scrollspy?`    | `boolean`          | `false`  | Sync the active tab with panel positions while the page scrolls.      |
-| `duration?`     | `number`           | `250`    | Panel transition duration in milliseconds.                            |
+| Prop             | Type               | Default  | Description                                                           |
+| ---------------- | ------------------ | -------- | --------------------------------------------------------------------- |
+| `tabs`           | `TabItem[]`        | `—`      | Tab items.                                                            |
+| `modelValue?`    | `string`           | `—`      | Key of the active tab.                                                |
+| `size?`          | `'sm' \| 'md'`     | `'md'`   | Control size.                                                         |
+| `type?`          | `TabsType`         | `'line'` | Visual type: underline, card or icon.                                 |
+| `sticky?`        | `boolean`          | `false`  | Whether the tab list sticks to the top.                               |
+| `stickyOffset?`  | `number \| string` | `0`      | Offset from the top when sticky (numbers are px).                     |
+| `showAll?`       | `boolean`          | `false`  | Show a show-all toggle when tabs overflow one line.                   |
+| `animated?`      | `boolean`          | `false`  | Whether panel changes animate; disabled by reduced-motion preference. |
+| `fillScreen?`    | `boolean`          | `false`  | Whether tabs share the container width equally.                       |
+| `tabAutoWidth?`  | `boolean`          | `false`  | Whether tabs size to content and wrap instead of scrolling.           |
+| `scrollspy?`     | `boolean`          | `false`  | Sync the active tab with panel positions while the page scrolls.      |
+| `duration?`      | `number`           | `250`    | Panel transition duration in milliseconds.                            |
+| `subComponents?` | `SubComponents`    | `—`      | Internal component configuration.                                     |
 
 ### Events
 
@@ -87,6 +88,13 @@ const active = ref('overview');
 | `change`            | `[key: string]`       | Emitted when the active tab changes.           |
 | `scroll`            | `[key: string]`       | Emitted when scrollspy changes the active tab. |
 | `show-all-change`   | `[expanded: boolean]` | Emitted when the show-all state changes.       |
+
+### Exposed API
+
+| Method          | Type                               | Description                   |
+| --------------- | ---------------------------------- | ----------------------------- |
+| `root`          | `HTMLElement \| null`              | Root element.                 |
+| `subComponents` | `{ sticky: StickyExpose \| null }` | Internal component instances. |
 
 ### Slots
 
@@ -116,3 +124,20 @@ Tabs visual type.
 ```ts
 'line' | 'card' | 'card-border' | 'icon';
 ```
+
+#### `SubComponents`
+
+内部组件配置。
+
+| Field     | Type             | Default | Description    |
+| --------- | ---------------- | ------- | -------------- |
+| `sticky?` | `TabsStickyPart` | `—`     | 内部吸顶容器。 |
+
+#### `TabsStickyPart`
+
+内部吸顶配置。
+
+| Field     | Type                         | Default | Description                                        |
+| --------- | ---------------------------- | ------- | -------------------------------------------------- |
+| `props?`  | `Partial<StickyProps>`       | `—`     | 吸顶 props；`offsetTop`、`disabled` 由标签页接管。 |
+| `events?` | `EventHandlers<StickyEmits>` | `—`     | 吸顶事件。                                         |

@@ -1,5 +1,7 @@
+import { USticky } from '@uilo/kit-sticky';
 import { mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { nextTick } from 'vue';
 
 import UTabs from '../src/UTabs.vue';
 
@@ -53,6 +55,34 @@ describe('UTabs', () => {
     expect(root.classes()).toContain('u-tabs--fill');
     expect(root.classes()).toContain('u-tabs--sticky');
     expect(root.attributes('style')).toContain('--u-tabs-sticky-offset: 12px');
+  });
+
+  it('subComponents 配置内部吸顶并暴露实例', async () => {
+    const onChange = vi.fn();
+    const wrapper = mount(UTabs, {
+      props: {
+        tabs,
+        sticky: true,
+        stickyOffset: 12,
+        subComponents: {
+          sticky: { props: { offsetTop: 99, mode: 'fixed' }, events: { change: onChange } },
+        },
+      },
+    });
+    const sticky = wrapper.findComponent(USticky);
+    expect(sticky.props('offsetTop')).toBe(12);
+    expect(sticky.props('mode')).toBe('fixed');
+
+    sticky.vm.$emit('change', true);
+    await nextTick();
+    expect(onChange).toHaveBeenCalledWith(true);
+
+    const exposed = wrapper.vm as unknown as {
+      root: HTMLElement | null;
+      subComponents: { sticky: unknown };
+    };
+    expect(exposed.root?.classList.contains('u-tabs')).toBe(true);
+    expect(exposed.subComponents.sticky).toBeTruthy();
   });
 
   it('方向键与 Home/End 切换并跳过禁用项', async () => {

@@ -64,20 +64,21 @@ const active = ref('overview');
 
 ### 属性
 
-| 属性            | 类型               | 默认值   | 说明                                               |
-| --------------- | ------------------ | -------- | -------------------------------------------------- |
-| `tabs`          | `TabItem[]`        | `—`      | 标签项。                                           |
-| `modelValue?`   | `string`           | `—`      | 当前激活项的 key。                                 |
-| `size?`         | `'sm' \| 'md'`     | `'md'`   | 尺寸。                                             |
-| `type?`         | `TabsType`         | `'line'` | 视觉形态：下划线、卡片、边框卡片或图标。           |
-| `sticky?`       | `boolean`          | `false`  | 是否吸顶。                                         |
-| `stickyOffset?` | `number \| string` | `0`      | 吸顶时距顶部的距离（数字按 px 处理）。             |
-| `showAll?`      | `boolean`          | `false`  | 标签超出一行时显示“全部/收起”切换。                |
-| `animated?`     | `boolean`          | `false`  | 面板切换是否带过渡；减少动画偏好下自动关闭。       |
-| `fillScreen?`   | `boolean`          | `false`  | 标签是否等分容器宽度。                             |
-| `tabAutoWidth?` | `boolean`          | `false`  | 标签宽度是否随内容自适应（允许换行，不横向滚动）。 |
-| `scrollspy?`    | `boolean`          | `false`  | 页面滚动时按面板位置联动激活项。                   |
-| `duration?`     | `number`           | `250`    | 面板过渡时长（毫秒）。                             |
+| 属性             | 类型               | 默认值   | 说明                                               |
+| ---------------- | ------------------ | -------- | -------------------------------------------------- |
+| `tabs`           | `TabItem[]`        | `—`      | 标签项。                                           |
+| `modelValue?`    | `string`           | `—`      | 当前激活项的 key。                                 |
+| `size?`          | `'sm' \| 'md'`     | `'md'`   | 尺寸。                                             |
+| `type?`          | `TabsType`         | `'line'` | 视觉形态：下划线、卡片、边框卡片或图标。           |
+| `sticky?`        | `boolean`          | `false`  | 是否吸顶。                                         |
+| `stickyOffset?`  | `number \| string` | `0`      | 吸顶时距顶部的距离（数字按 px 处理）。             |
+| `showAll?`       | `boolean`          | `false`  | 标签超出一行时显示“全部/收起”切换。                |
+| `animated?`      | `boolean`          | `false`  | 面板切换是否带过渡；减少动画偏好下自动关闭。       |
+| `fillScreen?`    | `boolean`          | `false`  | 标签是否等分容器宽度。                             |
+| `tabAutoWidth?`  | `boolean`          | `false`  | 标签宽度是否随内容自适应（允许换行，不横向滚动）。 |
+| `scrollspy?`     | `boolean`          | `false`  | 页面滚动时按面板位置联动激活项。                   |
+| `duration?`      | `number`           | `250`    | 面板过渡时长（毫秒）。                             |
+| `subComponents?` | `SubComponents`    | `—`      | 内部组件配置。                                     |
 
 ### 事件
 
@@ -87,6 +88,13 @@ const active = ref('overview');
 | `change`            | `[key: string]`       | 激活项变化。             |
 | `scroll`            | `[key: string]`       | 滚动联动导致激活项变化。 |
 | `show-all-change`   | `[expanded: boolean]` | “全部/收起”状态变化。    |
+
+### 实例方法
+
+| 方法            | 类型                               | 说明           |
+| --------------- | ---------------------------------- | -------------- |
+| `root`          | `HTMLElement \| null`              | 根元素。       |
+| `subComponents` | `{ sticky: StickyExpose \| null }` | 内部组件实例。 |
 
 ### 插槽
 
@@ -116,3 +124,20 @@ const active = ref('overview');
 ```ts
 'line' | 'card' | 'card-border' | 'icon';
 ```
+
+#### `SubComponents`
+
+内部组件配置。
+
+| 字段      | 类型             | 默认值 | 说明           |
+| --------- | ---------------- | ------ | -------------- |
+| `sticky?` | `TabsStickyPart` | `—`    | 内部吸顶容器。 |
+
+#### `TabsStickyPart`
+
+内部吸顶配置。
+
+| 字段      | 类型                         | 默认值 | 说明                                               |
+| --------- | ---------------------------- | ------ | -------------------------------------------------- |
+| `props?`  | `Partial<StickyProps>`       | `—`    | 吸顶 props；`offsetTop`、`disabled` 由标签页接管。 |
+| `events?` | `EventHandlers<StickyEmits>` | `—`    | 吸顶事件。                                         |

@@ -1,4 +1,21 @@
 <script lang="ts">
+import type { StickyEmits, StickyExpose, StickyProps } from '@uilo/kit-sticky';
+import type { EventHandlers } from '@uilo/kit-sub-components';
+
+/** 内部吸顶配置。 */
+export interface TabsStickyPart {
+  /** 吸顶 props；`offsetTop`、`disabled` 由标签页接管。 */
+  props?: Partial<StickyProps>;
+  /** 吸顶事件。 */
+  events?: EventHandlers<StickyEmits>;
+}
+
+/** 内部组件配置。 */
+export interface SubComponents {
+  /** 内部吸顶容器。 */
+  sticky?: TabsStickyPart;
+}
+
 /** 标签项。
  * @en Tab item. */
 export interface TabItem {
@@ -87,6 +104,9 @@ export interface Props {
    * @en Panel transition duration in milliseconds.
    */
   duration?: number;
+  /** 内部组件配置。
+   * @en Internal component configuration. */
+  subComponents?: SubComponents;
 }
 
 /** 标签页事件。
@@ -104,6 +124,17 @@ export interface Emits {
   /** “全部/收起”状态变化。
    * @en Emitted when the show-all state changes. */
   'show-all-change': [expanded: boolean];
+}
+
+/** 标签页实例方法。
+ * @en Tabs exposed methods. */
+export interface Expose {
+  /** 根元素。
+   * @en Root element. */
+  root: HTMLElement | null;
+  /** 内部组件实例。
+   * @en Internal component instances. */
+  subComponents: { sticky: StickyExpose | null };
 }
 
 /** 标签页插槽。
@@ -127,6 +158,7 @@ export interface Slots {
 <script setup lang="ts">
 import { useComponentSize, useUiloConfig } from '@uilo/kit-config';
 import { USticky } from '@uilo/kit-sticky';
+import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
 import { useControllableState } from '@uilo/kit-use-controllable-state';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 
@@ -140,6 +172,7 @@ const props = withDefaults(defineProps<Props>(), {
   tabAutoWidth: false,
   scrollspy: false,
   duration: 250,
+  subComponents: () => ({}),
 });
 const emit = defineEmits<Emits>();
 const size = useComponentSize(props, ['sm', 'md']);
@@ -147,7 +180,9 @@ const config = useUiloConfig();
 defineSlots<Slots>();
 
 const uid = useId();
+const rootRef = ref<HTMLElement | null>(null);
 const listRef = ref<HTMLElement | null>(null);
+const stickyRef = ref<StickyExpose | null>(null);
 const tabRefs = ref<HTMLElement[]>([]);
 const overflowing = ref(false);
 const expanded = ref(false);
@@ -179,6 +214,15 @@ const prefersReducedMotion = ref(false);
 const transitionDuration = computed(() =>
   props.animated && !prefersReducedMotion.value ? props.duration : 0,
 );
+
+const stickyProps = computed<StickyProps>(() =>
+  mergeSubProps(props.subComponents?.sticky?.props ?? {}, {
+    offsetTop: props.stickyOffset,
+    disabled: !props.sticky,
+  }),
+);
+
+const stickyEvents = computed(() => mergeSubEvents(props.subComponents?.sticky?.events, {}));
 
 const panelId = (key: string): string => `uilo-tab-panel-${uid}-${key}`;
 const tabId = (key: string): string => `uilo-tab-${uid}-${key}`;
@@ -286,10 +330,20 @@ watch(
   () => void nextTick(syncOverflow),
   { deep: true },
 );
+
+defineExpose({
+  get root(): HTMLElement | null {
+    return rootRef.value;
+  },
+  get subComponents() {
+    return { sticky: stickyRef.value };
+  },
+});
 </script>
 
 <template>
   <div
+    ref="rootRef"
     class="u-tabs"
     :class="[
       `u-tabs--${size}`,
@@ -306,7 +360,7 @@ watch(
       '--u-tabs-duration': `${transitionDuration}ms`,
     }"
   >
-    <USticky :offset-top="stickyOffset" :disabled="!sticky">
+    <USticky ref="stickyRef" v-bind="stickyProps" v-on="stickyEvents">
       <div class="u-tabs__header">
         <div ref="listRef" class="u-tabs__list" role="tablist">
           <button
