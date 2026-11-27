@@ -9,6 +9,7 @@ Switch between peer panels with controlled and uncontrolled modes, disabled item
 - Category：Layout
 - Since：0.1.0
 - Repository：[UiloOrg/kit-tabs](https://github.com/UiloOrg/kit-tabs)
+- Documentation：[uilo.dev/components/tabs](https://uilo.dev/components/tabs)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-tabs
 ```
 
 ## Usage
+
+```ts
+import { UTabs } from '@uilo/kit-tabs';
+```
+
+## Examples
+
+### Basic usage
 
 ```vue
 <script setup lang="ts">
@@ -52,13 +61,160 @@ const active = ref('overview');
 </style>
 ```
 
-## Examples
+### Card, filled and animated
 
-- `BasicDemo.en-US.vue`: Basic usage
-- `AdvancedDemo.en-US.vue`: Card, filled and animated
-- `BorderCardDemo.en-US.vue`: Bordered card
-- `FeaturesDemo.en-US.vue`: Sticky and auto width
-- `OverflowDemo.en-US.vue`: Overflow with show-all
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UTabs, type TabsItem } from '@uilo/kit-tabs';
+
+const tabs: TabsItem[] = [
+  { key: 'overview', label: 'Overview' },
+  { key: 'usage', label: 'Usage' },
+  { key: 'api', label: 'API' },
+  { key: 'changelog', label: 'Changelog' },
+];
+
+const active = ref('overview');
+</script>
+
+<template>
+  <UTabs v-model="active" :tabs="tabs" type="card" animated>
+    <template #default="{ tab }">
+      <p class="demo-panel">{{ tab.label }} panel: arrow keys switch tabs.</p>
+    </template>
+  </UTabs>
+</template>
+
+<style scoped>
+.demo-panel {
+  margin: 0;
+  padding: var(--uilo-space-4) 0;
+}
+</style>
+```
+
+### Bordered card
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UTabs, type TabsItem } from '@uilo/kit-tabs';
+
+const tabs: TabsItem[] = [
+  { key: 'detail', label: 'Details' },
+  { key: 'params', label: 'Params' },
+  { key: 'review', label: 'Reviews' },
+];
+
+const active = ref('detail');
+</script>
+
+<template>
+  <UTabs v-model="active" :tabs="tabs" type="card-border">
+    <template #default="{ tab }">
+      <p class="demo-panel">{{ tab.label }} panel: header and content share one bordered frame.</p>
+    </template>
+  </UTabs>
+</template>
+
+<style scoped>
+.demo-panel {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+}
+</style>
+```
+
+### Sticky and auto width
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UTabs, type TabItem } from '@uilo/kit-tabs';
+
+const active = ref('overview');
+const tabs: TabItem[] = [
+  { key: 'overview', label: 'Overview' },
+  { key: 'usage', label: 'Usage' },
+  { key: 'billing', label: 'Billing' },
+];
+</script>
+
+<template>
+  <div class="tabs-features">
+    <UTabs
+      v-model="active"
+      :tabs="tabs"
+      size="sm"
+      sticky
+      :sticky-offset="8"
+      tab-auto-width
+      :scrollspy="true"
+      :duration="200"
+    >
+      <template #default="{ tab }">
+        <p class="tabs-features__panel">{{ tab.label }} panel content</p>
+      </template>
+    </UTabs>
+  </div>
+</template>
+
+<style scoped>
+.tabs-features {
+  min-height: 160px;
+}
+
+.tabs-features__panel {
+  margin: 0;
+  padding: var(--uilo-space-4);
+  color: var(--uilo-color-text-secondary);
+}
+</style>
+```
+
+### Overflow with show-all
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UTabs, type TabsItem } from '@uilo/kit-tabs';
+
+const tabs: TabsItem[] = Array.from({ length: 12 }, (_, index) => ({
+  key: `tab-${index + 1}`,
+  label: `Category ${index + 1}`,
+}));
+
+const active = ref('tab-1');
+</script>
+
+<template>
+  <div class="demo-narrow">
+    <UTabs v-model="active" :tabs="tabs" show-all>
+      <template #default="{ tab }">
+        <p class="demo-panel">{{ tab.label }} panel.</p>
+      </template>
+    </UTabs>
+  </div>
+</template>
+
+<style scoped>
+.demo-narrow {
+  width: 320px;
+}
+
+.demo-panel {
+  margin: 0;
+  padding: var(--uilo-space-4);
+  background: var(--uilo-color-bg-subtle);
+  border-radius: var(--uilo-radius-md);
+}
+</style>
+```
 
 ## API
 
@@ -127,17 +283,17 @@ Tabs visual type.
 
 #### `SubComponents`
 
-内部组件配置。
+Internal component configuration.
 
-| Field     | Type             | Default | Description    |
-| --------- | ---------------- | ------- | -------------- |
-| `sticky?` | `TabsStickyPart` | `—`     | 内部吸顶容器。 |
+| Field     | Type             | Default | Description                |
+| --------- | ---------------- | ------- | -------------------------- |
+| `sticky?` | `TabsStickyPart` | `—`     | Internal sticky container. |
 
 #### `TabsStickyPart`
 
-内部吸顶配置。
+Internal sticky configuration.
 
-| Field     | Type                         | Default | Description                                        |
-| --------- | ---------------------------- | ------- | -------------------------------------------------- |
-| `props?`  | `Partial<StickyProps>`       | `—`     | 吸顶 props；`offsetTop`、`disabled` 由标签页接管。 |
-| `events?` | `EventHandlers<StickyEmits>` | `—`     | 吸顶事件。                                         |
+| Field     | Type                         | Default | Description                                                      |
+| --------- | ---------------------------- | ------- | ---------------------------------------------------------------- |
+| `props?`  | `Partial<StickyProps>`       | `—`     | Sticky props; `offsetTop` and `disabled` are controlled by tabs. |
+| `events?` | `EventHandlers<StickyEmits>` | `—`     | Sticky events.                                                   |

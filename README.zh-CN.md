@@ -9,6 +9,7 @@
 - 分类：布局
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-tabs](https://github.com/UiloOrg/kit-tabs)
+- 文档：[uilo.dev/zh-CN/components/tabs](https://uilo.dev/zh-CN/components/tabs)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-tabs
 ```
 
 ## 使用
+
+```ts
+import { UTabs } from '@uilo/kit-tabs';
+```
+
+## 示例
+
+### 基础用法
 
 ```vue
 <script setup lang="ts">
@@ -52,13 +61,160 @@ const active = ref('overview');
 </style>
 ```
 
-## 示例
+### 进阶用法
 
-- `BasicDemo.vue`：基础用法
-- `AdvancedDemo.vue`：进阶用法
-- `BorderCardDemo.vue`：边框卡片
-- `FeaturesDemo.vue`：吸顶与自动宽度
-- `OverflowDemo.vue`：溢出处理
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UTabs, type TabsItem } from '@uilo/kit-tabs';
+
+const tabs: TabsItem[] = [
+  { key: 'overview', label: '概览' },
+  { key: 'usage', label: '用法' },
+  { key: 'api', label: 'API' },
+  { key: 'changelog', label: '更新日志' },
+];
+
+const active = ref('overview');
+</script>
+
+<template>
+  <UTabs v-model="active" :tabs="tabs" type="card" animated>
+    <template #default="{ tab }">
+      <p class="demo-panel">{{ tab.label }}面板：支持键盘左右方向键切换。</p>
+    </template>
+  </UTabs>
+</template>
+
+<style scoped>
+.demo-panel {
+  margin: 0;
+  padding: var(--uilo-space-4) 0;
+}
+</style>
+```
+
+### 边框卡片
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UTabs, type TabsItem } from '@uilo/kit-tabs';
+
+const tabs: TabsItem[] = [
+  { key: 'detail', label: '详情' },
+  { key: 'params', label: '参数' },
+  { key: 'review', label: '评价' },
+];
+
+const active = ref('detail');
+</script>
+
+<template>
+  <UTabs v-model="active" :tabs="tabs" type="card-border">
+    <template #default="{ tab }">
+      <p class="demo-panel">{{ tab.label }}面板：整体带边框的头尾一体形态。</p>
+    </template>
+  </UTabs>
+</template>
+
+<style scoped>
+.demo-panel {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+}
+</style>
+```
+
+### 吸顶与自动宽度
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UTabs, type TabItem } from '@uilo/kit-tabs';
+
+const active = ref('overview');
+const tabs: TabItem[] = [
+  { key: 'overview', label: '概览' },
+  { key: 'usage', label: '用量' },
+  { key: 'billing', label: '账单' },
+];
+</script>
+
+<template>
+  <div class="tabs-features">
+    <UTabs
+      v-model="active"
+      :tabs="tabs"
+      size="sm"
+      sticky
+      :sticky-offset="8"
+      tab-auto-width
+      :scrollspy="true"
+      :duration="200"
+    >
+      <template #default="{ tab }">
+        <p class="tabs-features__panel">{{ tab.label }}面板内容</p>
+      </template>
+    </UTabs>
+  </div>
+</template>
+
+<style scoped>
+.tabs-features {
+  min-height: 160px;
+}
+
+.tabs-features__panel {
+  margin: 0;
+  padding: var(--uilo-space-4);
+  color: var(--uilo-color-text-secondary);
+}
+</style>
+```
+
+### 溢出处理
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UTabs, type TabsItem } from '@uilo/kit-tabs';
+
+const tabs: TabsItem[] = Array.from({ length: 12 }, (_, index) => ({
+  key: `tab-${index + 1}`,
+  label: `分类 ${index + 1}`,
+}));
+
+const active = ref('tab-1');
+</script>
+
+<template>
+  <div class="demo-narrow">
+    <UTabs v-model="active" :tabs="tabs" show-all>
+      <template #default="{ tab }">
+        <p class="demo-panel">{{ tab.label }}面板。</p>
+      </template>
+    </UTabs>
+  </div>
+</template>
+
+<style scoped>
+.demo-narrow {
+  width: 320px;
+}
+
+.demo-panel {
+  margin: 0;
+  padding: var(--uilo-space-4);
+  background: var(--uilo-color-bg-subtle);
+  border-radius: var(--uilo-radius-md);
+}
+</style>
+```
 
 ## API
 

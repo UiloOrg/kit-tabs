@@ -2,17 +2,32 @@
 import type { StickyEmits, StickyExpose, StickyProps } from '@uilo/kit-sticky';
 import type { EventHandlers } from '@uilo/kit-sub-components';
 
-/** 内部吸顶配置。 */
+/**
+ * 内部吸顶配置。
+ * @en Internal sticky configuration.
+ */
 export interface TabsStickyPart {
-  /** 吸顶 props；`offsetTop`、`disabled` 由标签页接管。 */
+  /**
+   * 吸顶 props；`offsetTop`、`disabled` 由标签页接管。
+   * @en Sticky props; `offsetTop` and `disabled` are controlled by tabs.
+   */
   props?: Partial<StickyProps>;
-  /** 吸顶事件。 */
+  /**
+   * 吸顶事件。
+   * @en Sticky events.
+   */
   events?: EventHandlers<StickyEmits>;
 }
 
-/** 内部组件配置。 */
+/**
+ * 内部组件配置。
+ * @en Internal component configuration.
+ */
 export interface SubComponents {
-  /** 内部吸顶容器。 */
+  /**
+   * 内部吸顶容器。
+   * @en Internal sticky container.
+   */
   sticky?: TabsStickyPart;
 }
 
