@@ -61,7 +61,7 @@ const active = ref('overview');
 </style>
 ```
 
-### Card, filled and animated
+### Card, centered and actions
 
 ```vue
 <script setup lang="ts">
@@ -80,9 +80,12 @@ const active = ref('overview');
 </script>
 
 <template>
-  <UTabs v-model="active" :tabs="tabs" type="card" animated>
+  <UTabs v-model="active" :tabs="tabs" type="card" animated centered :tab-gap="20">
     <template #default="{ tab }">
       <p class="demo-panel">{{ tab.label }} panel: arrow keys switch tabs.</p>
+    </template>
+    <template #actions>
+      <span class="demo-actions">Help</span>
     </template>
   </UTabs>
 </template>
@@ -91,6 +94,11 @@ const active = ref('overview');
 .demo-panel {
   margin: 0;
   padding: var(--uilo-space-4) 0;
+}
+
+.demo-actions {
+  color: var(--uilo-color-action-primary);
+  font-size: var(--uilo-font-size-12);
 }
 </style>
 ```
@@ -225,16 +233,18 @@ const active = ref('tab-1');
 | `tabs`           | `TabItem[]`        | `—`      | Tab items.                                                            |
 | `modelValue?`    | `string`           | `—`      | Key of the active tab.                                                |
 | `size?`          | `'sm' \| 'md'`     | `'md'`   | Control size.                                                         |
-| `type?`          | `TabsType`         | `'line'` | Visual type: underline, card or icon.                                 |
+| `type?`          | `TabsType`         | `'line'` | Visual type: underline, card, bordered card or icon.                  |
 | `sticky?`        | `boolean`          | `false`  | Whether the tab list sticks to the top.                               |
 | `stickyOffset?`  | `number \| string` | `0`      | Offset from the top when sticky (numbers are px).                     |
 | `showAll?`       | `boolean`          | `false`  | Show a show-all toggle when tabs overflow one line.                   |
 | `animated?`      | `boolean`          | `false`  | Whether panel changes animate; disabled by reduced-motion preference. |
 | `fillScreen?`    | `boolean`          | `false`  | Whether tabs share the container width equally.                       |
+| `centered?`      | `boolean`          | `false`  | Whether tabs are centered.                                            |
+| `tabGap?`        | `number \| string` | `—`      | Gap between tabs; numbers are treated as pixels.                      |
 | `tabAutoWidth?`  | `boolean`          | `false`  | Whether tabs size to content and wrap instead of scrolling.           |
 | `scrollspy?`     | `boolean`          | `false`  | Sync the active tab with panel positions while the page scrolls.      |
 | `duration?`      | `number`           | `250`    | Panel transition duration in milliseconds.                            |
-| `subComponents?` | `SubComponents`    | `—`      | Internal component configuration.                                     |
+| `subComponents?` | `SubComponents`    | `—`      | Subcomponent configuration.                                           |
 
 ### Events
 
@@ -260,6 +270,7 @@ const active = ref('tab-1');
 | `line`     | `tab: TabItem`      | Custom underline.                           |
 | `icon`     | `tab: TabItem`      | Icon in the icon type.                      |
 | `show-all` | `expanded: boolean` | Show-all toggle content.                    |
+| `actions`  | —                   | Action area on the right of the tab bar.    |
 
 ### Type definitions
 

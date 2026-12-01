@@ -10,7 +10,9 @@ test('tabs：示例渲染与高级能力', async ({ page }, testInfo) => {
 
   const advanced = page.locator('#advanced .u-tabs');
   await expect(advanced).toHaveClass(/u-tabs--card/);
-  await expect(advanced).toHaveClass(/u-tabs--fill/);
+  await expect(advanced).toHaveClass(/u-tabs--centered/);
+  await expect(advanced).toHaveAttribute('style', /--u-tabs-gap: 20px/);
+  await expect(advanced.locator('.u-tabs__actions')).toHaveText('帮助');
   const tabs = advanced.getByRole('tab');
   await expect(tabs).toHaveCount(4);
   await tabs.first().focus();

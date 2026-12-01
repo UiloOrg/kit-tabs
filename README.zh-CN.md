@@ -61,7 +61,7 @@ const active = ref('overview');
 </style>
 ```
 
-### 进阶用法
+### 卡片、居中与操作区
 
 ```vue
 <script setup lang="ts">
@@ -80,9 +80,12 @@ const active = ref('overview');
 </script>
 
 <template>
-  <UTabs v-model="active" :tabs="tabs" type="card" animated>
+  <UTabs v-model="active" :tabs="tabs" type="card" animated centered :tab-gap="20">
     <template #default="{ tab }">
       <p class="demo-panel">{{ tab.label }}面板：支持键盘左右方向键切换。</p>
+    </template>
+    <template #actions>
+      <span class="demo-actions">帮助</span>
     </template>
   </UTabs>
 </template>
@@ -91,6 +94,11 @@ const active = ref('overview');
 .demo-panel {
   margin: 0;
   padding: var(--uilo-space-4) 0;
+}
+
+.demo-actions {
+  color: var(--uilo-color-action-primary);
+  font-size: var(--uilo-font-size-12);
 }
 </style>
 ```
@@ -176,7 +184,7 @@ const tabs: TabItem[] = [
 </style>
 ```
 
-### 溢出处理
+### 溢出与全部展开
 
 ```vue
 <script setup lang="ts">
@@ -231,6 +239,8 @@ const active = ref('tab-1');
 | `showAll?`       | `boolean`          | `false`  | 标签超出一行时显示“全部/收起”切换。                |
 | `animated?`      | `boolean`          | `false`  | 面板切换是否带过渡；减少动画偏好下自动关闭。       |
 | `fillScreen?`    | `boolean`          | `false`  | 标签是否等分容器宽度。                             |
+| `centered?`      | `boolean`          | `false`  | 标签是否居中排列。                                 |
+| `tabGap?`        | `number \| string` | `—`      | 标签间距；数字按像素处理。                         |
 | `tabAutoWidth?`  | `boolean`          | `false`  | 标签宽度是否随内容自适应（允许换行，不横向滚动）。 |
 | `scrollspy?`     | `boolean`          | `false`  | 页面滚动时按面板位置联动激活项。                   |
 | `duration?`      | `number`           | `250`    | 面板过渡时长（毫秒）。                             |
@@ -260,6 +270,7 @@ const active = ref('tab-1');
 | `line`     | `tab: TabItem`      | 自定义下划线。                   |
 | `icon`     | `tab: TabItem`      | 图标形态下的图标。               |
 | `show-all` | `expanded: boolean` | “全部/收起”按钮内容。            |
+| `actions`  | —                   | 标签栏右侧操作区。               |
 
 ### 类型定义
 

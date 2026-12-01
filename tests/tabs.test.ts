@@ -57,6 +57,17 @@ describe('UTabs', () => {
     expect(root.attributes('style')).toContain('--u-tabs-sticky-offset: 12px');
   });
 
+  it('支持居中、标签间距与右侧操作区', () => {
+    const wrapper = mount(UTabs, {
+      props: { tabs, centered: true, tabGap: 24 },
+      slots: { actions: () => '操作' },
+    });
+    const root = wrapper.find('.u-tabs');
+    expect(root.classes()).toContain('u-tabs--centered');
+    expect(root.attributes('style')).toContain('--u-tabs-gap: 24px');
+    expect(wrapper.find('.u-tabs__actions').text()).toBe('操作');
+  });
+
   it('subComponents 配置内部吸顶并暴露实例', async () => {
     const onChange = vi.fn();
     const wrapper = mount(UTabs, {

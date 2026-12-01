@@ -102,6 +102,17 @@ export interface Props {
    */
   fillScreen?: boolean;
   /**
+   * 标签是否居中排列。
+   * @default false
+   * @en Whether tabs are centered.
+   */
+  centered?: boolean;
+  /**
+   * 标签间距；数字按像素处理。
+   * @en Gap between tabs; numbers are treated as pixels.
+   */
+  tabGap?: number | string;
+  /**
    * 标签宽度是否随内容自适应（允许换行，不横向滚动）。
    * @default false
    * @en Whether tabs size to content and wrap instead of scrolling.
@@ -167,6 +178,9 @@ export interface Slots {
   /** “全部/收起”按钮内容。
    * @en Show-all toggle content. */
   'show-all'?: (scope: { expanded: boolean }) => unknown;
+  /** 标签栏右侧操作区。
+   * @en Action area on the right of the tab bar. */
+  actions?: () => unknown;
 }
 </script>
 
@@ -184,6 +198,7 @@ const props = withDefaults(defineProps<Props>(), {
   showAll: false,
   animated: false,
   fillScreen: false,
+  centered: false,
   tabAutoWidth: false,
   scrollspy: false,
   duration: 250,
@@ -225,6 +240,10 @@ const transitionName = computed(() => `u-tabs-${direction.value}`);
 const stickyOffsetPx = computed(() =>
   typeof props.stickyOffset === 'number' ? `${props.stickyOffset}px` : props.stickyOffset,
 );
+const tabGapValue = computed(() => {
+  if (props.tabGap === undefined) return undefined;
+  return typeof props.tabGap === 'number' ? `${props.tabGap}px` : props.tabGap;
+});
 const prefersReducedMotion = ref(false);
 const transitionDuration = computed(() =>
   props.animated && !prefersReducedMotion.value ? props.duration : 0,
@@ -366,12 +385,14 @@ defineExpose({
       {
         'u-tabs--sticky': sticky,
         'u-tabs--fill': fillScreen,
+        'u-tabs--centered': centered,
         'u-tabs--auto-width': tabAutoWidth,
         'u-tabs--expanded': expanded,
       },
     ]"
     :style="{
       ...(sticky ? { '--u-tabs-sticky-offset': stickyOffsetPx } : {}),
+      ...(tabGapValue ? { '--u-tabs-gap': tabGapValue } : {}),
       '--u-tabs-duration': `${transitionDuration}ms`,
     }"
   >
@@ -415,6 +436,7 @@ defineExpose({
             expanded ? labels.showLess : labels.showAll
           }}</slot>
         </button>
+        <div v-if="$slots.actions" class="u-tabs__actions"><slot name="actions" /></div>
       </div>
     </USticky>
     <div class="u-tabs__region">
@@ -458,11 +480,22 @@ defineExpose({
 .u-tabs__list {
   display: flex;
   flex: 1;
-  gap: var(--uilo-space-1);
+  gap: var(--u-tabs-gap, var(--uilo-space-1));
   min-width: 0;
   overflow-x: auto;
   border-bottom: 1px solid var(--uilo-color-border-default);
   scrollbar-width: none;
+}
+
+.u-tabs--centered .u-tabs__list {
+  justify-content: center;
+}
+
+.u-tabs__actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--uilo-space-2);
 }
 
 .u-tabs__list::-webkit-scrollbar {
