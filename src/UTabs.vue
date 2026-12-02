@@ -604,7 +604,7 @@ defineExpose({
   z-index: 1;
   margin-bottom: -1px;
   border-bottom-color: var(--uilo-color-bg-surface);
-  color: var(--uilo-color-brand-700);
+  color: var(--uilo-color-action-primary-hover);
 }
 
 /* 边框卡片:整个组件自带背景与完整外框,header 浅底,激活卡白底且左右描边 */
@@ -640,14 +640,14 @@ defineExpose({
 }
 
 .u-tabs--card-border .u-tabs__tab:hover:where(:not(:disabled)) {
-  color: var(--uilo-color-brand-700);
+  color: var(--uilo-color-action-primary-hover);
 }
 
 .u-tabs--card-border .u-tabs__tab.is-active {
   position: relative;
   z-index: 1;
   margin-bottom: -1px;
-  color: var(--uilo-color-brand-700);
+  color: var(--uilo-color-action-primary-hover);
   background: var(--uilo-color-bg-surface);
   border-left-color: var(--uilo-color-border-default);
   border-right-color: var(--uilo-color-border-default);
