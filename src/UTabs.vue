@@ -185,13 +185,13 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
-import { useComponentSize, useUiloConfig } from '@uilo/kit-config';
+import { useComponentSize, useUiloConfig, useComponentProps } from '@uilo/kit-config';
 import { USticky } from '@uilo/kit-sticky';
 import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
 import { useControllableState } from '@uilo/kit-use-controllable-state';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   type: 'line',
   sticky: false,
   stickyOffset: 0,
@@ -205,7 +205,8 @@ const props = withDefaults(defineProps<Props>(), {
   subComponents: () => ({}),
 });
 const emit = defineEmits<Emits>();
-const size = useComponentSize(props, ['sm', 'md']);
+const props = useComponentProps('UTabs', rawProps);
+const resolvedSize = useComponentSize(props, ['sm', 'md'], 'UTabs');
 const config = useUiloConfig();
 defineSlots<Slots>();
 
@@ -380,7 +381,7 @@ defineExpose({
     ref="rootRef"
     class="u-tabs"
     :class="[
-      `u-tabs--${size}`,
+      `u-tabs--${resolvedSize}`,
       `u-tabs--${type}`,
       {
         'u-tabs--sticky': sticky,

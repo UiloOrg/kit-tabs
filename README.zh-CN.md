@@ -244,7 +244,7 @@ const active = ref('tab-1');
 | `tabAutoWidth?`  | `boolean`          | `false`  | 标签宽度是否随内容自适应（允许换行，不横向滚动）。 |
 | `scrollspy?`     | `boolean`          | `false`  | 页面滚动时按面板位置联动激活项。                   |
 | `duration?`      | `number`           | `250`    | 面板过渡时长（毫秒）。                             |
-| `subComponents?` | `SubComponents`    | `—`      | 内部组件配置。                                     |
+| `subComponents?` | `SubComponents`    | `{}`     | 内部组件配置。                                     |
 
 ### 事件
 

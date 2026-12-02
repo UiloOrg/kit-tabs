@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UTabs } from './UTabs.vue';
 export type {
   Emits as TabsEmits,

@@ -244,7 +244,7 @@ const active = ref('tab-1');
 | `tabAutoWidth?`  | `boolean`          | `false`  | Whether tabs size to content and wrap instead of scrolling.           |
 | `scrollspy?`     | `boolean`          | `false`  | Sync the active tab with panel positions while the page scrolls.      |
 | `duration?`      | `number`           | `250`    | Panel transition duration in milliseconds.                            |
-| `subComponents?` | `SubComponents`    | `—`      | Subcomponent configuration.                                           |
+| `subComponents?` | `SubComponents`    | `{}`     | Subcomponent configuration.                                           |
 
 ### Events
 
