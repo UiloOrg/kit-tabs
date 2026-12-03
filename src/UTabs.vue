@@ -537,6 +537,7 @@ defineExpose({
   display: inline-flex;
   gap: var(--uilo-space-1);
   align-items: center;
+  min-height: var(--uilo-control-height-touch-min);
   padding: var(--uilo-space-2) var(--uilo-space-3);
   border: 0;
   background: transparent;
