@@ -715,7 +715,7 @@ defineExpose({
 }
 
 .u-tabs__panel:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-action-primary);
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
   outline-offset: var(--uilo-focus-ring-offset);
 }
 
