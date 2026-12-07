@@ -23,7 +23,7 @@ const active = ref('tab-1');
 
 <style scoped>
 .demo-narrow {
-  width: 320px;
+  width: min(100%, var(--uilo-size-320));
 }
 
 .demo-panel {

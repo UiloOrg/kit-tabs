@@ -243,7 +243,9 @@ const stickyOffsetPx = computed(() =>
 );
 const tabGapValue = computed(() => {
   if (props.tabGap === undefined) return undefined;
-  return typeof props.tabGap === 'number' ? `${props.tabGap}px` : props.tabGap;
+  return typeof props.tabGap === 'number'
+    ? `calc(${props.tabGap} * var(--uilo-unit))`
+    : props.tabGap;
 });
 const prefersReducedMotion = ref(false);
 const transitionDuration = computed(() =>
@@ -484,7 +486,7 @@ defineExpose({
   gap: var(--u-tabs-gap, var(--uilo-space-1));
   min-width: 0;
   overflow-x: auto;
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   scrollbar-width: none;
 }
 
@@ -559,9 +561,9 @@ defineExpose({
 .u-tabs__line {
   position: absolute;
   right: var(--uilo-space-2);
-  bottom: -1px;
+  bottom: calc(-1 * var(--uilo-pixel-offset));
   left: var(--uilo-space-2);
-  height: 2px;
+  height: var(--uilo-size-2);
   background: var(--uilo-color-action-primary);
   border-radius: var(--uilo-radius-full);
   content: '';
@@ -571,7 +573,7 @@ defineExpose({
 .u-tabs--card .u-tabs__list,
 .u-tabs--card-border .u-tabs__list {
   gap: 0;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-bottom: 0;
   border-radius: var(--uilo-radius-md) var(--uilo-radius-md) 0 0;
 }
@@ -582,13 +584,13 @@ defineExpose({
 
 /* 横贯 header 的底线,激活卡白底压线与内容区连通 */
 .u-tabs--card .u-tabs__header {
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
 }
 
 .u-tabs--card .u-tabs__tab {
-  margin-top: -1px;
-  border-bottom: 1px solid transparent;
-  border-left: 1px solid var(--uilo-color-border-default);
+  margin-top: calc(-1 * var(--uilo-pixel-offset));
+  border-bottom: var(--uilo-border-width-hairline) solid transparent;
+  border-left: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
 }
 
 .u-tabs--card .u-tabs__tab:first-child {
@@ -604,7 +606,7 @@ defineExpose({
 .u-tabs--card .u-tabs__tab.is-active {
   position: relative;
   z-index: 1;
-  margin-bottom: -1px;
+  margin-bottom: calc(-1 * var(--uilo-pixel-offset));
   border-bottom-color: var(--uilo-color-bg-surface);
   color: var(--uilo-color-action-primary-hover);
 }
@@ -613,12 +615,12 @@ defineExpose({
 .u-tabs--card-border {
   gap: 0;
   background: var(--uilo-color-bg-surface);
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
 }
 
 .u-tabs--card-border .u-tabs__header {
   background: var(--uilo-color-bg-subtle);
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
 }
 
 .u-tabs--card-border .u-tabs__list {
@@ -628,17 +630,17 @@ defineExpose({
 }
 
 .u-tabs--card-border .u-tabs__tab {
-  margin-top: -1px;
-  border: 1px solid transparent;
+  margin-top: calc(-1 * var(--uilo-pixel-offset));
+  border: var(--uilo-border-width-hairline) solid transparent;
   color: var(--uilo-color-text-secondary);
 }
 
 .u-tabs--card-border .u-tabs__tab:first-child {
-  margin-left: -1px;
+  margin-left: calc(-1 * var(--uilo-pixel-offset));
 }
 
 .u-tabs--card-border .u-tabs__tab + .u-tabs__tab {
-  margin-left: -1px;
+  margin-left: calc(-1 * var(--uilo-pixel-offset));
 }
 
 .u-tabs--card-border .u-tabs__tab:hover:where(:not(:disabled)) {
@@ -648,7 +650,7 @@ defineExpose({
 .u-tabs--card-border .u-tabs__tab.is-active {
   position: relative;
   z-index: 1;
-  margin-bottom: -1px;
+  margin-bottom: calc(-1 * var(--uilo-pixel-offset));
   color: var(--uilo-color-action-primary-hover);
   background: var(--uilo-color-bg-surface);
   border-left-color: var(--uilo-color-border-default);
@@ -713,8 +715,8 @@ defineExpose({
 }
 
 .u-tabs__panel:focus-visible {
-  outline: 2px solid var(--uilo-color-action-primary);
-  outline-offset: 2px;
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-action-primary);
+  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 /* 离场面板浮出文档流且置于新面板之下,避免新旧并存撑高容器 */
@@ -738,13 +740,13 @@ defineExpose({
 .u-tabs-forward-enter-from,
 .u-tabs-back-leave-to {
   opacity: 0;
-  transform: translateX(16px);
+  transform: translateX(var(--uilo-size-16));
 }
 
 .u-tabs-forward-leave-to,
 .u-tabs-back-enter-from {
   opacity: 0;
-  transform: translateX(-16px);
+  transform: translateX(calc(-1 * var(--uilo-size-16)));
 }
 
 @media (prefers-reduced-motion: reduce) {

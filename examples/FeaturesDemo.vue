@@ -32,7 +32,7 @@ const tabs: TabItem[] = [
 
 <style scoped>
 .tabs-features {
-  min-height: 160px;
+  min-height: var(--uilo-size-160);
 }
 
 .tabs-features__panel {

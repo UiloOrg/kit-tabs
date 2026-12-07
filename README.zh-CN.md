@@ -212,7 +212,7 @@ const active = ref('tab-1');
 
 <style scoped>
 .demo-narrow {
-  width: 320px;
+  width: min(100%, 320px);
 }
 
 .demo-panel {

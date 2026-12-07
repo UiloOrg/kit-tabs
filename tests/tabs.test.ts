@@ -64,7 +64,7 @@ describe('UTabs', () => {
     });
     const root = wrapper.find('.u-tabs');
     expect(root.classes()).toContain('u-tabs--centered');
-    expect(root.attributes('style')).toContain('--u-tabs-gap: 24px');
+    expect(root.attributes('style')).toContain('--u-tabs-gap: calc(24 * var(--uilo-unit))');
     expect(wrapper.find('.u-tabs__actions').text()).toBe('操作');
   });
 
