@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UTabs 标签页
 
 [English](https://github.com/UiloOrg/kit-tabs/blob/main/README.md) | 简体中文
@@ -173,7 +180,7 @@ const tabs: TabItem[] = [
 
 <style scoped>
 .tabs-features {
-  min-height: 160px;
+  min-height: var(--uilo-size-160);
 }
 
 .tabs-features__panel {
@@ -212,7 +219,7 @@ const active = ref('tab-1');
 
 <style scoped>
 .demo-narrow {
-  width: min(100%, 320px);
+  width: min(100%, var(--uilo-size-320));
 }
 
 .demo-panel {

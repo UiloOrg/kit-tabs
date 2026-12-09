@@ -188,6 +188,7 @@ export interface Slots {
 import { useComponentSize, useUiloConfig, useComponentProps } from '@uilo/kit-config';
 import { USticky } from '@uilo/kit-sticky';
 import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
+import { px } from '@uilo/kit-unit';
 import { useControllableState } from '@uilo/kit-use-controllable-state';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 
@@ -243,9 +244,7 @@ const stickyOffsetPx = computed(() =>
 );
 const tabGapValue = computed(() => {
   if (props.tabGap === undefined) return undefined;
-  return typeof props.tabGap === 'number'
-    ? `calc(${props.tabGap} * var(--uilo-unit))`
-    : props.tabGap;
+  return typeof props.tabGap === 'number' ? px(props.tabGap) : props.tabGap;
 });
 const prefersReducedMotion = ref(false);
 const transitionDuration = computed(() =>
@@ -487,6 +486,7 @@ defineExpose({
   min-width: 0;
   overflow-x: auto;
   border-bottom: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
 }
 
@@ -547,10 +547,13 @@ defineExpose({
   font: inherit;
   white-space: nowrap;
   cursor: pointer;
+  scroll-snap-align: start;
 }
 
-.u-tabs__tab:hover:not(:disabled) {
-  color: var(--uilo-color-text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .u-tabs__tab:hover:not(:disabled) {
+    color: var(--uilo-color-text-primary);
+  }
 }
 
 .u-tabs__tab.is-active {
@@ -579,7 +582,7 @@ defineExpose({
 }
 
 .u-tabs--card .u-tabs__list {
-  overflow: visible;
+  overflow: auto hidden;
 }
 
 /* 横贯 header 的底线,激活卡白底压线与内容区连通 */
@@ -624,7 +627,7 @@ defineExpose({
 }
 
 .u-tabs--card-border .u-tabs__list {
-  overflow: visible;
+  overflow: auto hidden;
   border: 0;
   border-radius: 0;
 }
@@ -643,8 +646,10 @@ defineExpose({
   margin-left: calc(-1 * var(--uilo-pixel-offset));
 }
 
-.u-tabs--card-border .u-tabs__tab:hover:where(:not(:disabled)) {
-  color: var(--uilo-color-action-primary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .u-tabs--card-border .u-tabs__tab:hover:where(:not(:disabled)) {
+    color: var(--uilo-color-action-primary-hover);
+  }
 }
 
 .u-tabs--card-border .u-tabs__tab.is-active {
@@ -712,11 +717,6 @@ defineExpose({
   position: relative;
   z-index: 1;
   min-width: 0;
-}
-
-.u-tabs__panel:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 /* 离场面板浮出文档流且置于新面板之下,避免新旧并存撑高容器 */
