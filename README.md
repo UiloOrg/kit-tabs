@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-tabs/blob/main/README.zh
 
 Switch between peer panels with controlled and uncontrolled modes, disabled items, sticky/card/icon types, show-all, scrollspy and keyboard navigation.
 
-- Category：Layout
-- Since：0.1.0
-- Repository：[UiloOrg/kit-tabs](https://github.com/UiloOrg/kit-tabs)
-- Documentation：[uilo.dev/components/tabs](https://uilo.dev/components/tabs)
+- Category: Layout
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-tabs](https://github.com/UiloOrg/kit-tabs)
+- Documentation: [uiloorg.github.io/kit/components/tabs](https://uiloorg.github.io/kit/components/tabs)
 
 ## Install
 

@@ -16,7 +16,7 @@
 - 分类：布局
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-tabs](https://github.com/UiloOrg/kit-tabs)
-- 文档：[uilo.dev/zh-CN/components/tabs](https://uilo.dev/zh-CN/components/tabs)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/tabs](https://uiloorg.github.io/kit/zh-CN/components/tabs)
 
 ## 安装
 
