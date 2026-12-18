@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 
-import UTabs from '../src/UTabs.vue';
+import { UTabs } from '../src';
 
 const tabs = [
   { key: 'overview', label: '概览' },
@@ -162,6 +162,59 @@ describe('UTabs', () => {
       expect(wrapper.emitted('scroll')?.[0]).toEqual(['versions']);
     });
     expect(wrapper.find('[role="tab"][aria-selected="true"]').text()).toBe('版本');
+  });
+
+  it('scrollspy 模式下点击切换滚动到面板并扣除吸顶偏移', async () => {
+    const matchMedia = vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query) =>
+        ({
+          matches: false,
+          media: query,
+          onchange: null,
+          addEventListener: vi.fn(),
+          removeEventListener: vi.fn(),
+          addListener: vi.fn(),
+          removeListener: vi.fn(),
+          dispatchEvent: vi.fn(),
+        }) as unknown as MediaQueryList,
+    );
+    const scrollIntoView = vi.fn();
+    const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => undefined);
+    const panel = document.createElement('div');
+    panel.setAttribute('data-uilo-tab-panel', 'versions');
+    Object.defineProperty(panel, 'scrollIntoView', {
+      value: scrollIntoView,
+      configurable: true,
+    });
+    document.body.appendChild(panel);
+    try {
+      const wrapper = mount(UTabs, {
+        props: { tabs, scrollspy: true, stickyOffset: 16 },
+        attachTo: document.body,
+      });
+      await wrapper.findAll('[role="tab"]')[1]!.trigger('click');
+      expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
+      expect(scrollBy).toHaveBeenCalledWith({ top: -16 });
+      expect(wrapper.emitted('scroll')?.[0]).toEqual(['versions']);
+      wrapper.unmount();
+    } finally {
+      scrollBy.mockRestore();
+      matchMedia.mockRestore();
+      panel.remove();
+    }
+  });
+
+  it('卸载时断开观察并取消挂起的滚动帧', () => {
+    const cancel = vi.spyOn(window, 'cancelAnimationFrame');
+    const wrapper = mount(UTabs, {
+      props: { tabs, scrollspy: true },
+      attachTo: document.body,
+    });
+    window.dispatchEvent(new Event('scroll'));
+    wrapper.unmount();
+    expect(cancel).toHaveBeenCalled();
+    expect(document.querySelector('.u-tabs')).toBeNull();
+    cancel.mockRestore();
   });
 
   it('图标、下划线与全部插槽可自定义', () => {
