@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-tabs/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
-
 Switch between peer panels with controlled and uncontrolled modes, disabled items, sticky/card/icon types, show-all, scrollspy and keyboard navigation.
 
 - Category: Layout

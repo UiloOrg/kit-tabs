@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-tabs/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 在同级内容之间切换，支持受控/非受控、禁用项、line/card/card-border/icon 形态、吸顶、全部展开、滚动联动与键盘导航。
 
 - 分类：布局
