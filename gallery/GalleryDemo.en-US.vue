@@ -5,8 +5,8 @@ import { UTabs } from '@uilo/kit-tabs';
 
 const active = ref('a');
 const tabs = [
-  { key: 'a', label: '概览' },
-  { key: 'b', label: '设置' },
+  { key: 'a', label: 'Overview' },
+  { key: 'b', label: 'Settings' },
 ];
 </script>
 

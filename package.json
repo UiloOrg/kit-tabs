@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-tabs",
   "version": "1.0.0",
-  "description": "Uilo base-vue UTabs 组件",
+  "description": "UTabs component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
