@@ -312,11 +312,3 @@ Internal sticky configuration.
 | --------- | ---------------------------- | ------- | ---------------------------------------------------------------- |
 | `props?`  | `Partial<StickyProps>`       | `—`     | Sticky props; `offsetTop` and `disabled` are controlled by tabs. |
 | `events?` | `EventHandlers<StickyEmits>` | `—`     | Sticky events.                                                   |
-
-#### `EventHandlers`
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```

@@ -312,13 +312,3 @@ const active = ref('tab-1');
 | --------- | ---------------------------- | ------ | -------------------------------------------------- |
 | `props?`  | `Partial<StickyProps>`       | `—`    | 吸顶 props；`offsetTop`、`disabled` 由标签页接管。 |
 | `events?` | `EventHandlers<StickyEmits>` | `—`    | 吸顶事件。                                         |
-
-#### `EventHandlers`
-
-事件处理器映射：把 emits 声明转换为同名处理函数的可选集合。
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```
